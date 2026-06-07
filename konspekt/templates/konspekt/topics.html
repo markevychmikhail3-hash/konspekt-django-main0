@@ -1,0 +1,16 @@
+{% extends "konspekt/base.html" %}
+
+{% block content %}
+  <h2>Теми</h2>
+  <ul>
+    {% for topic in topics %}
+      <li>
+        <a href="{% url 'konspekt:topic' topic.id %}">{{ topic }}</a>
+      </li>
+    {% empty %}
+      <li>Жодної теми ще не було додано.</li>
+    {% endfor %}
+  </ul>
+
+  <a href="{% url 'konspekt:new_topic' %}">Додати нову тему</a>
+{% endblock content %}
